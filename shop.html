@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shop - AgroKart</title>
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- Embedded Product Grid Styling -->
+  <style>
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 0 30px;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+      text-align: center;
+    }
+
+    .product-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 8px;
+  margin-bottom: 15px;
+}
+
+
+    .product-card h3 {
+      margin: 10px 0 5px;
+      font-size: 18px;
+      color: #2e7d32;
+    }
+
+    .product-card p {
+      margin: 5px 0 15px;
+      font-weight: bold;
+    }
+
+    .product-card .btn {
+      background-color: #43a047;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .product-card .btn:hover {
+      background-color: #2e7d32;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <nav>
+      <h1 class="logo">AgroKart</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="alerts.html">Seasonal Alerts</a></li>
+        <li><a href="schemes.html">Govt Schemes</a></li>
+        <li><a href="hire.html">Hire Labor</a></li>
+        <li><a href="sell.html">Sell Produce</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="features">
+    <h2 class="section-title">🛒 Available Agri Products</h2>
+    <div class="product-grid">
+
+      <div class="product-card">
+        <img src="https://healthjade.com/wp-content/uploads/2017/04/wheat.jpg" alt="Wheat Seeds">
+        <h3>Wheat Seeds</h3>
+        <p>₹150 per kg</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.OAzeWGolsGkwjpIxdiKhoQHaFE?pid=Api&P=0&h=220" alt="Organic Fertilizer">
+        <h3>Organic Fertilizer</h3>
+        <p>₹350 per 5kg bag</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.-Uw-PZx9ebx7FS6P1xxciQHaHa?pid=Api&P=0&h=220" alt="Tractor Tool Kit">
+        <h3>Tractor Tool Kit</h3>
+        <p>₹1200 per set</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://plantcaretoday.com/wp-content/uploads/when-spray-pesticides-t1-min.jpg" alt="Pesticide Spray">
+        <h3>Pesticide Spray</h3>
+        <p>₹220 per liter</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.IUnENT8QVZ4q9uyUH0gCJgHaEU?pid=Api&P=0&h=220" alt="Drip Kit">
+        <h3>Drip Irrigation Kit</h3>
+        <p>₹650 per unit</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.fmQITG3U2pFA5QgdL8T6XgHaEK?pid=Api&P=0&h=220" alt="Rice Seeds">
+        <h3>Rice Seeds</h3>
+        <p>₹180 per kg</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 AgroKart. All rights reserved.</p>
+    <p><a href="#">Contact Us</a> | <a href="#">Privacy Policy</a></p>
+  </footer>
+
+</body>
+</html>

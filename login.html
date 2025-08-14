@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login - AgroKart</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    .container {
+      max-width: 400px;
+      margin: 50px auto;
+      background: #fff;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #2e7d32;
+    }
+
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: 500;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    .btn-block {
+      display: block;
+      width: 100%;
+      background: #388e3c;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn-block:hover {
+      background: #2e7d32;
+    }
+
+    .switch-link {
+      text-align: center;
+      margin-top: 10px;
+      color: #388e3c;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .error {
+      color: red;
+      font-size: 13px;
+      margin-top: -10px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav>
+      <h1 class="logo">AgroKart</h1>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="shop.html">Shop</a></li>
+        <li><a href="alerts.html">Seasonal Alerts</a></li>
+        <li><a href="schemes.html">Govt Schemes</a></li>
+        <li><a href="hire.html">Hire Labor</a></li>
+        <li><a href="sell.html">Sell Produce</a></li>
+        <li><a href="login.html">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- New User Registration -->
+    <div id="signup-section">
+      <h2>Register / Login</h2>
+      <form id="signupForm">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" placeholder="Enter your name" />
+        <div id="nameError" class="error"></div>
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter your email" />
+        <div id="emailError" class="error"></div>
+
+        <label for="phone">Mobile Number</label>
+        <input type="tel" id="phone" placeholder="Enter your mobile number" />
+        <div id="phoneError" class="error"></div>
+
+        <button class="btn-block" type="submit">Login</button>
+      </form>
+      <div class="switch-link" onclick="toggleForm()">Already have an account? Sign In</div>
+    </div>
+
+    <!-- Existing User Sign In -->
+    <div id="signin-section" style="display: none;">
+      <h2>Sign In</h2>
+      <form id="signinForm">
+        <label for="signin-email">Email Address</label>
+        <input type="email" id="signin-email" placeholder="Enter your email" />
+        <div id="signinEmailError" class="error"></div>
+
+        <button class="btn-block" type="submit">Sign In</button>
+      </form>
+      <div class="switch-link" onclick="toggleForm()">New user? Register here</div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 AgroKart. All rights reserved.</p>
+  </footer>
+
+  <script>
+    function toggleForm() {
+      const signup = document.getElementById('signup-section');
+      const signin = document.getElementById('signin-section');
+      signup.style.display = signup.style.display === 'none' ? 'block' : 'none';
+      signin.style.display = signin.style.display === 'none' ? 'block' : 'none';
+    }
+
+    // Validation for Sign-Up
+    document.getElementById('signupForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      // Get field values
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+
+      // Error elements
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const phoneError = document.getElementById('phoneError');
+
+      // Reset previous errors
+      nameError.textContent = '';
+      emailError.textContent = '';
+      phoneError.textContent = '';
+
+      let valid = true;
+
+      // Name validation
+      if (name === '') {
+        nameError.textContent = 'Please enter your name.';
+        valid = false;
+      }
+
+      // Email validation
+      if (email === '') {
+        emailError.textContent = 'Please enter your email.';
+        valid = false;
+      } else if (!/^\S+@\S+\.\S+$/.test(email)) {
+        emailError.textContent = 'Invalid email format.';
+        valid = false;
+      }
+
+      // Phone validation
+      if (phone === '') {
+        phoneError.textContent = 'Please enter your mobile number.';
+        valid = false;
+      } else if (!/^\d{10}$/.test(phone)) {
+        phoneError.textContent = 'Mobile number must be 10 digits.';
+        valid = false;
+      }
+
+      if (valid) {
+        alert('Registration successful!');
+        // Redirect or save data logic here
+      }
+    });
+
+    // Validation for Sign-In
+    document.getElementById('signinForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const signinEmail = document.getElementById('signin-email').value.trim();
+      const signinEmailError = document.getElementById('signinEmailError');
+      signinEmailError.textContent = '';
+
+      if (signinEmail === '') {
+        signinEmailError.textContent = 'Please enter your email.';
+      } else if (!/^\S+@\S+\.\S+$/.test(signinEmail)) {
+        signinEmailError.textContent = 'Invalid email format.';
+      } else {
+        alert('Sign-in successful!');
+        // Redirect or login logic here
+      }
+    });
+  </script>
+</body>
+</html>
